@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>STYLEX — Fashion Store</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <a href="#home" class="logo"> STYLE<span>X</span> </a>
+
+      <nav class="navbar">
+        <a href="#home">Bosh sahifa</a>
+        <a href="#categories">Kategoriyalar</a>
+        <a href="#products">Mahsulotlar</a>
+        <a href="#about">Biz haqimizda</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeBtn" class="icon-btn" title="Dark mode">🌙</button>
+
+        <button id="favoritesBtn" class="icon-btn" title="Sevimlilar">
+          ❤️=
+          <span id="favoritesCount">0</span>
+        </button>
+
+        <button id="cartBtn" class="icon-btn" title="Savat">
+          🛒
+          <span id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">STYLE X • O‘ZBEKISTON</p>
+
+        <h1>
+          O‘zingizga mos
+          <span>uslubni toping.</span>
+        </h1>
+
+        <p class="hero-description">
+          Erkaklar va ayollar kiyimlari, oyoq kiyimlar, ko‘zoynaklar, bosh
+          kiyimlar va boshqa aksessuarlar. Hammasi bir joyda.
+        </p>
+
+        <button class="primary-btn" onclick="goToProducts()">
+          Xarid qilish →
+        </button>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-circle">
+          <div class="hero-item hero-shoe">👟</div>
+
+          <div class="hero-item hero-glasses">🕶️</div>
+
+          <div class="hero-item hero-shirt">👕</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+      <div class="section-title">
+        <p class="eyebrow">KATEGORIYALAR</p>
+
+        <h2>Nimani izlayapsiz?</h2>
+      </div>
+
+      <div id="categoryGrid" class="category-grid">
+        <!-- JS orqali chiqadi -->
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section products-section" id="products">
+      <div class="products-heading">
+        <div>
+          <p class="eyebrow">COLLECTION</p>
+
+          <h2>Barcha mahsulotlar</h2>
+        </div>
+
+        <!-- SMART SEARCH -->
+
+        <div class="search-box">
+          <span>🔎</span>
+
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Ko‘zoynak, Nike, hoodie..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <!-- FILTERS -->
+
+      <div class="filters">
+        <select id="categoryFilter">
+          <option value="all">Barcha kategoriyalar</option>
+        </select>
+
+        <select id="priceFilter">
+          <option value="all">💰 Narx bo‘yicha</option>
+
+          <option value="0-200000">0 — 200 000 so‘m</option>
+
+          <option value="200000-500000">200 000 — 500 000 so‘m</option>
+
+          <option value="500000-1000000">500 000 — 1 000 000 so‘m</option>
+
+          <option value="1000000-99999999">1 000 000+ so‘m</option>
+        </select>
+
+        <select id="sortFilter">
+          <option value="default">↕️ Saralash</option>
+
+          <option value="cheap">Arzon → Qimmat</option>
+
+          <option value="expensive">Qimmat → Arzon</option>
+
+          <option value="rating">⭐ Reyting</option>
+
+          <option value="az">A → Z</option>
+        </select>
+
+        <button id="favoritesOnlyBtn" class="filter-btn">❤️ Sevimlilar</button>
+
+        <button id="clearFiltersBtn" class="filter-btn">Tozalash</button>
+      </div>
+
+      <div id="resultInfo" class="result-info"></div>
+
+      <!-- PRODUCTS GRID -->
+
+      <div id="productsGrid" class="products-grid">
+        <!-- database.js + app.js -->
+      </div>
+
+      <div id="noProducts" class="no-products" hidden>
+        <div>😕</div>
+
+        <h3>Mahsulot topilmadi</h3>
+
+        <p>Boshqa nom yoki kategoriya bilan qidirib ko‘ring.</p>
+      </div>
+    </section>
+
+    <!-- PRODUCT MODAL -->
+
+    <div id="productModal" class="modal">
+      <div class="modal-content product-modal">
+        <button class="close-btn" onclick="closeProductModal()">×</button>
+
+        <div class="modal-image-section">
+          <img id="modalProductImage" src="" alt="Mahsulot" />
+        </div>
+
+        <div class="modal-product-info">
+          <p id="modalProductCategory" class="product-category"></p>
+
+          <h2 id="modalProductName"></h2>
+
+          <div id="modalProductRating" class="rating"></div>
+
+          <p id="modalProductDescription" class="description"></p>
+
+          <h3 id="modalProductPrice" class="modal-price"></h3>
+
+          <!-- SIZE -->
+
+          <div class="option">
+            <label> O‘lcham </label>
+
+            <div id="sizeOptions" class="size-options"></div>
+          </div>
+
+          <!-- QUANTITY -->
+
+          <div class="option">
+            <label> Miqdor </label>
+
+            <div class="quantity">
+              <button id="quantityMinus">−</button>
+
+              <strong id="quantityValue"> 1 </strong>
+
+              <button id="quantityPlus">+</button>
+            </div>
+          </div>
+
+          <div class="modal-buttons">
+            <button id="modalAddToCart" class="primary-btn">
+              🛒 Savatga qo‘shish
+            </button>
+
+            <button id="modalCompare" class="secondary-btn">
+              ⇄ Solishtirish
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART -->
+
+    <aside id="cartDrawer" class="drawer">
+      <div class="drawer-header">
+        <h2>🛒 Savat</h2>
+
+        <button onclick="closeCart()" class="close-drawer">×</button>
+      </div>
+
+      <div id="cartItems" class="drawer-items"></div>
+
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span> Jami: </span>
+
+          <strong id="cartTotal"> 0 so‘m </strong>
+        </div>
+
+        <button class="primary-btn full-btn" onclick="openOrderModal()">
+          📦 Buyurtma berish
+        </button>
+      </div>
+    </aside>
+
+    <!-- FAVORITES -->
+
+    <aside id="favoritesDrawer" class="drawer">
+      <div class="drawer-header">
+        <h2>❤️ Sevimlilar</h2>
+
+        <button onclick="closeFavorites()" class="close-drawer">×</button>
+      </div>
+
+      <div id="favoriteItems" class="drawer-items"></div>
+    </aside>
+
+    <!-- OVERLAY -->
+
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+
+    <!-- COMPARE MODAL -->
+
+    <div id="compareModal" class="modal">
+      <div class="modal-content compare-modal">
+        <button class="close-btn" onclick="closeCompareModal()">×</button>
+
+        <h2>⇄ Mahsulotlarni solishtirish</h2>
+
+        <p class="muted">3 tagacha mahsulotni solishtirish mumkin.</p>
+
+        <div id="compareGrid" class="compare-grid"></div>
+      </div>
+    </div>
+
+    <!-- ORDER MODAL -->
+
+    <div id="orderModal" class="modal">
+      <div class="modal-content order-modal">
+        <button class="close-btn" onclick="closeOrderModal()">×</button>
+
+        <h2>📦 Buyurtma berish</h2>
+
+        <p class="muted">Ma’lumotlaringizni kiriting.</p>
+
+        <form id="orderForm">
+          <input name="name" type="text" placeholder="Ismingiz" required />
+
+          <input
+            name="phone"
+            type="tel"
+            placeholder="Telefon raqamingiz"
+            required
+          />
+
+          <input
+            name="city"
+            type="text"
+            placeholder="Shahar / tuman"
+            required
+          />
+
+          <textarea
+            name="address"
+            placeholder="To‘liq manzil"
+            required
+          ></textarea>
+
+          <select name="payment">
+            <option>Naqd pul</option>
+
+            <option>Karta orqali</option>
+          </select>
+
+          <button type="submit" class="primary-btn full-btn">
+            Buyurtmani yuborish 📦
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer id="about">
+      <div class="footer-logo">STYLE<span>X</span></div>
+
+      <div>📞 <strong>97 669 97 72</strong></div>
+
+      <div>👤 <strong>china_abdulaziz</strong></div>
+
+      <div>📍 O‘zbekiston</div>
+
+      <p>© 2026 STYLEX. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- ALBATTA ALOHIDA FAYLLAR -->
+
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+    
+    </button>
+  </body>
+</html>
